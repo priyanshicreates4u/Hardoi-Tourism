@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Visit Hardoi (concept redesign)</title>
+    <meta
+      name="description"
+      content="A tourism concept for Hardoi, Uttar Pradesh: Prahlad Kund, Sandi Bird Sanctuary, Shahabad, Victoria Hall and more."
+    />
+    <meta name="theme-color" content="#1E1A4D" />
+    <link rel="preload" href="rozha-one-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/Flip.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" defer></script>
+    <script src="data.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body class="is-loading">
+    <a class="skip" href="#places">Skip to places</a>
+
+    <div class="loader" aria-hidden="true">
+      <div class="loader__layer"></div>
+      <div class="loader__layer"></div>
+      <div class="loader__layer"><span class="loader__mark">हरदोई</span></div>
+    </div>
+
+    <header class="nav" data-theme="neel">
+      <a class="brand" href="#top" aria-label="Hardoi, back to top">Hardoi <span lang="hi">हरदोई</span></a>
+      <ul class="nav__links">
+        <li><a href="#story">The story</a></li>
+        <li><a href="#places">Places</a></li>
+        <li><a href="#seasons">When to go</a></li>
+        <li><a href="#history">History</a></li>
+        <li><a href="#reach">Getting here</a></li>
+        <li><a href="#stay">Stay</a></li>
+      </ul>
+      <div class="nav__right">
+        <button class="trip-btn" type="button" data-open-trip aria-haspopup="dialog">
+          My trip <span class="trip-btn__count" aria-live="polite">0</span>
+        </button>
+        <button class="menu-btn" type="button" aria-haspopup="dialog" aria-controls="menu">Menu</button>
+      </div>
+    </header>
+
+    <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+      <button class="menu__close" type="button">Close</button>
+      <ul>
+        <li><a href="#story">The story</a></li>
+        <li><a href="#places">Places</a></li>
+        <li><a href="#seasons">When to go</a></li>
+        <li><a href="#history">History</a></li>
+        <li><a href="#reach">Getting here</a></li>
+        <li><a href="#stay">Stay</a></li>
+      </ul>
+    </div>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero" data-nav="neel" aria-label="Hardoi">
+        <h1 class="sr-only">Hardoi, Uttar Pradesh</h1>
+        <div class="hero__slides" id="slides"></div>
+        <div class="hero__shade"></div>
+        <svg class="hero__mask" aria-hidden="true">
+          <defs>
+            <mask id="wordMask" maskUnits="userSpaceOnUse" x="-50%" y="-50%" width="200%" height="200%">
+              <rect x="-50%" y="-50%" width="200%" height="200%" fill="#fff" />
+              <text
+                id="maskWord"
+                x="50%"
+                y="44%"
+                text-anchor="middle"
+                dominant-baseline="central"
+                fill="#000"
+              >
+                Hardoi
+              </text>
+            </mask>
+          </defs>
+          <rect class="hero__veil" x="0" y="0" width="100%" height="100%" mask="url(#wordMask)" />
+        </svg>
+        <div class="hero__intro">
+          <p>
+            The town of the Prahlad legend. Shiva temples, Mughal Shahabad, a red clock tower, and a lake that
+            fills with birds every winter.
+          </p>
+          <a class="hero__cue" href="#story"><i></i>Scroll to explore</a>
+        </div>
+        <div class="hero__caption">
+          <div>
+            <p class="cap__where" id="capWhere"></p>
+            <div class="cap__nameWrap"><p class="cap__name" id="capName"></p></div>
+            <button class="btn cap__open" id="capOpen" type="button">Open this place</button>
+          </div>
+          <div class="dots" id="dots" role="group" aria-label="Choose a photo"></div>
+        </div>
+      </section>
+
+      <!-- NAME STORY -->
+      <section class="name" id="story" data-nav="haldi" aria-labelledby="nameTitle">
+        <div class="name__inner">
+          <div class="name__labels">
+            <span class="name__old">The old name</span><span class="name__new">The name today</span>
+          </div>
+          <h2 class="name__word" id="nameTitle" aria-label="Haridrohi became Hardoi"></h2>
+          <div class="name__story">
+            <p>
+              Long before it was Hardoi, this was Haridrohi: the city of King Hiranyakashyap, who set himself
+              against Hari, the god Vishnu. His son Prahlad would not stop praying to Vishnu.
+            </p>
+            <div>
+              <p>
+                So the king sent his sister Holika, believed to be safe from fire, into the flames with the
+                boy. Holika burned. Prahlad walked out unharmed. The pond where it happened is still here.
+              </p>
+              <p style="margin-top: 22px">
+                <button class="btn btn--solid" type="button" data-place="prahlad">Visit Prahlad Kund</button>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PLACES -->
+      <section class="sec places" id="places" data-nav="chuna" aria-labelledby="placesTitle">
+        <div class="sec__head">
+          <div>
+            <h2 class="sec__title" id="placesTitle">Eleven places worth the drive</h2>
+          </div>
+          <div class="filters" role="group" aria-label="Filter places" id="filters">
+            <button class="chip" type="button" data-f="all" aria-pressed="true">All<small>11</small></button>
+            <button class="chip" type="button" data-f="faith" aria-pressed="false">
+              Temples and faith<small></small>
+            </button>
+            <button class="chip" type="button" data-f="history" aria-pressed="false">
+              History<small></small>
+            </button>
+            <button class="chip" type="button" data-f="outdoors" aria-pressed="false">
+              Outdoors<small></small>
+            </button>
+          </div>
+        </div>
+        <div class="grid" id="grid"></div>
+      </section>
+
+      <!-- SEASONS -->
+      <section class="sec seasons" id="seasons" data-nav="dahar" aria-labelledby="seasonsTitle">
+        <div class="sec__head">
+          <h2 class="sec__title" id="seasonsTitle">Birds in winter, fairs in Sawan</h2>
+          <p class="sec__lede">Hardoi changes with the calendar. Pick a month to see what's on.</p>
+        </div>
+
+        <div class="sandi">
+          <div class="sandi__photo" data-fallback style="--fb: #0a4a3e">
+            <img
+              id="sandiImg"
+              alt="Storks and other water birds gathered on the shallows of Sandi lake"
+              loading="lazy"
+              decoding="async"
+              referrerpolicy="no-referrer"
+              src="https://cdn.s3waas.gov.in/s392c8c96e4c37100777c7190b76d28233/uploads/2019/07/2019072563.jpg"
+              onerror="
+                this.parentNode.classList.add('noimg');
+                this.remove();
+              "
+            />
+          </div>
+          <div class="sandi__copy">
+            <h3>Sandi Bird Sanctuary</h3>
+            <p>
+              Dahar Jheel has been a protected wetland since 1990. Migratory flocks start landing in November
+              and stay through the cold months.
+            </p>
+            <ul class="sandi__facts">
+              <li><b>309 ha</b>of open lake</li>
+              <li><b>19 km</b>from Hardoi town</li>
+              <li><b>Nov</b>first birds arrive</li>
+              <li><b>Dec to Feb</b>best time to visit</li>
+            </ul>
+            <button class="btn" type="button" data-place="sandi">Open Sandi Bird Sanctuary</button>
+          </div>
+        </div>
+
+        <div class="cal">
+          <div class="cal__head">
+            <h3>Plan by month</h3>
+            <div class="legend">
+              <span><i class="i-fest"></i>Festival or fair</span
+              ><span><i class="i-bird"></i>Bird season</span>
+            </div>
+          </div>
+          <div class="months" id="months" role="group" aria-label="Choose a month"></div>
+          <div class="cal__out" id="calOut" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- TIMELINE -->
+      <section class="time" id="history" data-nav="neel" aria-labelledby="timeTitle">
+        <div class="time__pin">
+          <div class="time__head">
+            <h2 class="sec__title" id="timeTitle">From legend to 1990</h2>
+            <p class="sec__lede" style="opacity: 0.85">Scroll through Hardoi's story, one place at a time.</p>
+          </div>
+          <div class="time__track" id="track"></div>
+          <div class="time__bar" aria-hidden="true"><i></i></div>
+        </div>
+      </section>
+
+      <!-- REACH -->
+      <section class="sec reach" id="reach" data-nav="gulal" aria-labelledby="reachTitle">
+        <div class="reach__grid">
+          <div class="chart-wrap">
+            <div class="chart" id="chart" aria-hidden="true"></div>
+            <p class="chart__note">Distances from the source listing. Directions are approximate.</p>
+          </div>
+          <div>
+            <h2 class="sec__title" id="reachTitle">Getting to Hardoi</h2>
+            <div class="toggle" role="group" aria-label="Travel mode">
+              <button type="button" data-mode="road" aria-pressed="true">By road</button>
+              <button type="button" data-mode="rail" aria-pressed="false">By rail</button>
+            </div>
+            <ul class="dist" id="dist"></ul>
+            <p class="reach__note" id="reachNote"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAY -->
+      <section class="sec stay" id="stay" data-nav="chuna" aria-labelledby="stayTitle">
+        <div class="sec__head">
+          <h2 class="sec__title" id="stayTitle">Where to stay</h2>
+          <p class="sec__lede">
+            Eleven hotels, guesthouses and inns listed with the district, all in Hardoi town (PIN 241001).
+          </p>
+        </div>
+        <div class="stay__controls">
+          <label class="search"
+            ><span class="sr-only">Search stays by name or area</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <input id="staySearch" type="search" placeholder="Search by name or area" autocomplete="off" />
+          </label>
+          <div class="filters" role="group" aria-label="Filter stays" id="stayFilters"></div>
+        </div>
+        <ul class="stays" id="stays"></ul>
+        <p class="stays__empty" id="staysEmpty" hidden></p>
+      </section>
+    </main>
+
+    <footer class="foot" data-nav="neel">
+      <div class="foot__big" lang="hi" aria-hidden="true">हरदोई</div>
+      <div class="foot__grid">
+        <div>
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="#places">All places</a></li>
+            <li><a href="#seasons">When to go</a></li>
+            <li><a href="#history">History</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Plan</h3>
+          <ul>
+            <li><a href="#reach">Getting here</a></li>
+            <li><a href="#stay">Where to stay</a></li>
+            <li><a href="#" data-open-trip>My trip</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Source pages</h3>
+          <ul>
+            <li>
+              <a href="https://hardoi.nic.in/tourist-places/" target="_blank" rel="noopener"
+                >Tourist places</a
+              >
+            </li>
+            <li>
+              <a href="https://hardoi.nic.in/how-to-reach/" target="_blank" rel="noopener">How to reach</a>
+            </li>
+            <li>
+              <a
+                href="https://hardoi.nic.in/accommodation-hotel-resort-dharamsala/"
+                target="_blank"
+                rel="noopener"
+                >Accommodation</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+      <p class="foot__note">
+        Design concept only, not an official website. Text adapted and photographs linked from the District
+        Administration, Hardoi (hardoi.nic.in).
+      </p>
+    </footer>
+
+    <!-- place panel -->
+    <div class="scrim" id="scrim"></div>
+    <div class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="pTitle" data-lenis-prevent>
+      <div class="panel__media">
+        <div class="panel__img" id="pImg" data-fallback></div>
+        <div class="panel__arrows">
+          <button class="round" type="button" id="pPrevImg" aria-label="Previous photo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+              <path d="M15 5l-7 7 7 7" />
+            </svg>
+          </button>
+          <button class="round" type="button" id="pNextImg" aria-label="Next photo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+              <path d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+        <div class="panel__thumbs" id="pThumbs" role="group" aria-label="Photos"></div>
+      </div>
+      <div class="panel__body" data-lenis-prevent>
+        <div class="panel__top">
+          <div class="panel__kinds" id="pKinds"></div>
+          <button class="panel__close" type="button" id="pClose">Close</button>
+        </div>
+        <div class="p-anim"><h2 id="pTitle"></h2></div>
+        <p class="panel__where p-anim" id="pWhere"></p>
+        <div class="panel__text p-anim" id="pText"></div>
+        <dl class="facts p-anim" id="pFacts"></dl>
+        <div class="panel__actions p-anim">
+          <button class="btn btn--solid" type="button" id="pTrip" aria-pressed="false">Add to my trip</button>
+          <a class="btn" id="pMap" target="_blank" rel="noopener">Get directions</a>
+        </div>
+        <nav class="panel__pn" aria-label="Other places">
+          <button class="pn" type="button" id="pPrev"><small>Previous place</small><span></span></button>
+          <button class="pn pn--next" type="button" id="pNext"><small>Next place</small><span></span></button>
+        </nav>
+      </div>
+    </div>
+
+    <!-- trip drawer -->
+    <div
+      class="drawer"
+      id="drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="tripTitle"
+      data-lenis-prevent
+    >
+      <div class="drawer__head">
+        <h2 id="tripTitle">My trip</h2>
+        <button class="panel__close" type="button" id="tripClose">Close</button>
+      </div>
+      <ol class="drawer__list" id="tripList"></ol>
+      <p class="drawer__empty" id="tripEmpty">
+        Nothing saved yet. Add places with the + button on any photo, and they'll show up here in the order
+        you add them.
+      </p>
+      <div class="drawer__foot" id="tripFoot">
+        <a class="btn btn--solid" id="tripRoute" target="_blank" rel="noopener">Open route in Google Maps</a>
+        <button class="btn" type="button" id="tripClear">Clear trip</button>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <span id="toastMsg"></span><button type="button" id="toastUndo">Undo</button>
+    </div>
+  </body>
+</html>
